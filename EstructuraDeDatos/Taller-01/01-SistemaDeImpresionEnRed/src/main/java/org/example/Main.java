@@ -16,8 +16,3 @@ public class Main {
         List.Print();
     }
 }
-git clone https://github.com/DonChrros/Universidad.git
-cd Universidad
-
-git config --global user.name "TuNombreDeUsuario"
-git config --global user.email "tu_correo@ejemplo.com"
