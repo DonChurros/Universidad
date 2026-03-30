@@ -36,6 +36,7 @@ class ListaCircular {
         Nodo actual = primero;
         System.out.println("iniciamos en la cancion numero 1 de la lista");
         System.out.println("ingrese 3 para salir en cualquier momento");
+        System.out.println("ingrese 4 para eliminar la cancion que se esta reproduciendo actualmente");
         System.out.println("ingrese 1 o 2 para moverse a abajo o arriba de la lista: ");
         String direccion = "";
         while (true) {
@@ -45,11 +46,16 @@ class ListaCircular {
                 actual = actual.anterior;
             } else if (direccion.equalsIgnoreCase("2")) {
                 actual = actual.siguiente;
-            } else if (direccion.equalsIgnoreCase("3")){
+            } else if (direccion.equalsIgnoreCase("3")) {
                 System.out.println("El reproductor cerrara");
                 System.out.println("Gracias por usar");
                 break;
-            } else {
+            } else if (direccion.equalsIgnoreCase("4")) {
+                actual.anterior.siguiente = actual.siguiente;
+                actual.siguiente.anterior = actual.anterior;
+                actual = actual.anterior;
+                System.out.println("Se elimino exitosamente");
+            }else {
                 System.out.println("Valor invalido");
             }
         }
